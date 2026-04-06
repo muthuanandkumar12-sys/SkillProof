@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Client Register | SkillProof</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7fb; margin: 0; }
+        .head { background: #0066ff; color: white; padding: 20px 40px; }
+        .form-container { width: 450px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .form-container h2 { text-align: center; color: #333; margin-top: 0; }
+        label { font-weight: bold; font-size: 14px; color: #555; display: block; margin-top: 15px; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .btn-register { width: 100%; padding: 12px; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 25px; transition: 0.3s; font-size: 16px; }
+        .btn-register:hover { background: #ffc20e; color: black; }
+        .login-link { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="head"><h2>SkillProof</h2></div>
+
+    <div class="form-container">
+        <h2>Client Registration</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter a strong password" required>
+
+            <label>Company Name</label>
+            <input type="text" name="company" placeholder="Enter company name">
+
+            <label>Contact Number</label>
+            <input type="text" name="contact" placeholder="Enter contact number">
+
+            <label>Profile Picture</label>
+            <input type="file" name="profile_pic">
+
+            <button type="submit" class="btn-register">Register Account</button>
+            <a href="{% url 'clientlogin' %}" class="login-link">Already registered? Login now</a>
+        </form>
+    </div>
+</body>
+</html>

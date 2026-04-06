@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancers page</title>
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f5f5;
+    }
+    .navbar{
+        padding-left: 40px;
+        height: 80px;
+        background: #0066ff;
+        color: white;
+        display: flex;
+        align-items: center;
+    }
+    .sub{
+        background: linear-gradient(to right,#4280dd, #0066ff);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+    .sub h1{
+        font-size: 45px;
+    }
+    .container{
+        border: 1px solid #ddd;
+        width: 400px;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 5px #0066ff;
+    }
+    .container h2{
+        text-align: center;
+    }
+    input,textarea{
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button{
+        background: #0066ff;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+
+    }
+    button:hover{
+        background: #ffc20e;
+    }
+    span{
+        color: red;
+    }
+    .click{
+        text-align: center;
+        padding-top: 30px;
+        font-weight: bold;
+    }
+    .footer{
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+    }
+    form{
+        font-weight: bold;
+    }
+</style>
+<body>
+
+    <div class="navbar">
+        <h2>SkillProof</h2>
+    </div>
+
+    <div class="sub">
+        <h1>Your work is your voice</h1>
+        <p>Let verified projects speak for your skills</p>
+    </div>
+
+    <div class="container">
+        <h2>Create your Profile</h2>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        Name <span>*</span><input type="text" name="user" required>
+        Skills <span>*</span><input type="text" name="skills" placeholder="(HTML,CSS,Django)" required>
+        About You <span>*</span><textarea name="bio" id=""rows="4" required></textarea>
+        Email <span>*</span><input type="email" name="email"required>
+        Contact <span>*</span><input type="number" name="contact" required>
+        Portfolio <span>*</span><input type="url" name="portfolio" required>
+        Password <span>*</span> <input type="password" name="Password" required> 
+        Profile Picture <input type="file" name="profile_pic" accept="image/*"> 
+        <button type="submit">Profile</button>
+    </form>
+    {% if messages %}
+    {% for message in messages %}
+        <div style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %}; text-align: center;">
+            {{ message }}
+        </div>
+    {% endfor %}
+    {% endif %}
+        <div class="click">Already Have a Profile &rarr; <a href="{% url 'freelancerlogin'%}"><button>Click Here</button></a></div>
+    </div>
+
+
+    <div class="footer">
+        <p>© 2026 SkillProof | All Rights Reserved</p>
+    </div>
+{% if error %}
+<script>
+    alert("{{error}}");
+</script>
+{% endif %}
+</body>
+</html>
+

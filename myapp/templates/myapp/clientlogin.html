@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>client Login</title>
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .navbar{
+        padding-left: 40px;
+        height: 80px;
+        background: #0066ff;
+        color: white;
+        display: flex;
+        align-items: center;
+    }
+    .sub{
+        background: linear-gradient(to right,#4280dd, #0066ff);
+        padding: 40px;
+        text-align: center;
+        color: white;
+    }
+    .sub h1{
+        font-size: 45px;
+    }
+    .form{
+        border: 1px solid #ddd;
+        width: 400px;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 5px #0066ff;
+    }
+    .forms input{
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    form span{
+        color: red;
+    }
+    button{
+        padding: 10px;
+        background: #0066ff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        border: none;
+    }
+    button:hover{
+        background: #ffc20e;
+    }
+    .form h2{
+        text-align: center;
+    }
+    .footer{
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+    }
+</style>
+<body>
+    <div class="navbar">
+        <h2>SkillProof</h2>
+    </div>
+
+    <div class="sub">
+        <h1>Turn skills into proof</h1>
+        <p>Create a portfolio that truly earns trust</p>
+    </div>
+
+    <div class="form">
+    <h2>Client Login</h2>
+
+    <form method="POST" action="{% url 'clientlogin' %}">
+        {% csrf_token %}
+        
+        <div class="forms">
+            Email <span>*</span>
+            <input name="email" type="email" required>
+
+            Password <span>*</span>
+            <input name="password" type="password" required>
+
+            <div style="text-align: center; color: #0066ff;">
+                <a href="{% url 'otp' %}">
+                    <u class="forget">Forget password ?</u>
+                </a>
+            </div>
+        </div><br>
+
+        <div style="text-align: center;">
+            <input type="checkbox"> Accept Terms and Conditions <br>
+        </div>
+
+        <div class="forms" style="text-align: center;padding-top: 10px;">
+            <button type="submit">Login</button>
+        </div>
+    </form>
+</div>
+    <div class="footer">
+        <p>© 2026 SkillProof | All Rights Reserved</p>
+    </div>
+    
+</body>
+<script>
+$(document).ready(function(){
+    $('.forget').click(function(){
+        let otp = Math.floor(1000 + Math.random() * 9000); 
+        alert("Your OTP is: " + otp);
+    });
+});
+</script>
+{% for message in messages %}
+<script>alert("{{ message }}");</script>
+{% endfor %}
+</html>  

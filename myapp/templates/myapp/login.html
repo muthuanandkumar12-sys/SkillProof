@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .head{
+        background: #0066ff;
+        color: white;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        padding-left: 40px;
+        font-size: large;
+    }
+    .sub{
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(to right,#4280dd, #0066ff);
+        padding: 40px;
+        color: white;
+    }
+    .sub h1{
+        font-size: 45px;
+    }
+    .buttons{
+        display: flex;
+        justify-content: center;
+        gap: 100px;
+        margin-top: 50px;
+    }
+    .buttons button{
+        background: #0066ff;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: larger;
+        border: none;
+    }
+    .buttons button:hover{
+        background: #ffc20e;
+        color: #0066ff;
+    }
+    .register{
+        text-align: center;
+        margin-top: 50px;
+        align-items: center;
+    }
+    .register button{
+        padding: 10px 20px;
+        border-radius: 10px;
+        background: #0066ff;
+        color: white;
+        cursor: pointer;
+        border: none;
+    }
+    .register button:hover{
+        background: #ffc20e;
+        color: #0066ff;
+    }
+    .stats{
+        margin-top: 60px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    .stats .stat{
+        padding: 20px;
+        border: 1px solid #ddd;
+        width: 200px;
+        text-align: center;
+        border-radius: 5px;
+        background: linear-gradient(to Left,#0066ff,#99b9ea);
+    }
+    .footer{
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 80px;
+    }
+</style>
+<body>
+    <div class="head">
+        <h2>SkillProof</h2>
+    </div>
+
+    <div class="sub">
+        <h1>Proof is your real portfolio</h1>
+        <p>Let your work speak louder than your words</p>
+    </div>
+
+    <div class="buttons">
+        <a href="{% url 'freelancer' %}"><button>Freelancers login</button></a>
+        <a href="{% url 'client' %}"><span><button>Client login</button></span></a>
+    </div>
+
+    <div class="stats">
+        <div class="stat">👨‍💻 1200+ Freelancers</div>
+        <div class="stat">🧑‍💼 300+ Clients</div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 SkillProof | All Rights Reserved</p>
+    </div>
+
+</body>
+</html>

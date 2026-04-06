@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile | SkillProof</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7fb; margin: 0; }
+        .head { background: #0066ff; color: white; padding: 20px 40px; }
+        .form-container { width: 400px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .form-container h2 { text-align: center; color: #333; }
+        label { font-weight: bold; font-size: 14px; color: #555; display: block; margin-top: 15px; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        .btn-save { width: 100%; padding: 12px; background: #0066ff; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 25px; transition: 0.3s; }
+        .btn-save:hover { background: #ffc20e; color: black; }
+        .preview-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: block; margin: 10px auto; border: 2px solid #0066ff; }
+    </style>
+</head>
+<body>
+    <div class="head"><h2>SkillProof</h2></div>
+
+    <div class="form-container">
+        <h2>Edit Profile</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div style="text-align: center;">
+                {% if client.profile_pic %}
+                    <img src="{{ client.profile_pic.url }}" class="preview-img">
+                {% endif %}
+            </div>
+
+            <label>Profile Picture</label>
+            <input type="file" name="profile_pic">
+
+            <label>Full Name</label>
+            <input type="text" name="user" value="{{ client.full_name }}" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" value="{{ client.email }}" required>
+
+            <label>Contact Number</label>
+            <input type="text" name="contact" value="{{ client.contact }}">
+
+            <label>Company Name</label>
+            <input type="text" name="Company" value="{{ client.company }}">
+
+            <button type="submit" class="btn-save">Save Changes</button>
+            <a href="{% url 'dashboardc' %}" style="display:block; text-align:center; margin-top:15px; color:#666; text-decoration:none; font-size:13px;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

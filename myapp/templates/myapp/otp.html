@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP page</title>
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body{
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .navbar{
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 50px;
+        background: #0d6efd;
+        color: white;
+    }
+    .sub{
+        text-align: center;
+        padding: 50px 20px;
+        background: linear-gradient(to right, #4280dd, #0066ff);
+        color: white;
+    }
+    .sub h1{
+        font-size: 45px;
+    }
+
+    #otp-container {
+        display: flex;
+        gap: 15px; 
+        align-items: center;
+        margin-left: 60px
+        
+    }
+
+    .otp-box {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        text-align: center;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+        margin-top: 20px;
+
+    }
+
+    .otp-box:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+    .container{
+        border: 1px solid #ddd;
+        width: 400px;
+        margin: 50px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 5px #0066ff;
+        font-weight: bold;
+    }
+    .container h2{
+        text-align: center;
+    }
+    .container button{
+        padding: 10px;
+        background: #0066ff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        border: none;
+        margin-top: 20px;
+    }
+    .container button:hover{
+         background: #ffc20e;
+    }
+    .submit{
+        display: flex;
+        margin-left: 160px;
+    }
+    .footer{
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 20px;
+
+    }
+    .reset{
+        display: flex;
+        margin-top: 20px;
+        margin-left: 150px;
+    }
+</style>
+<body>
+
+    <div class="navbar">
+        <h2>SkillProof</h2>
+    </div>
+
+    <div class="sub">
+        <h1>Your work is your voice</h1>
+        <p>Let verified projects speak for your skills</p>
+    </div>
+    <div class="container">
+        <h2>Submit OTP</h2>
+        <div id="otp-container">
+            <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required/>
+            <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required/>
+            <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required/>
+            <input type="text" maxlength="1" class="otp-box" inputmode="numeric" required/>
+        
+            
+        </div>
+        <div class="human" style="text-align: center; padding-top: 20px; font-weight: normal;"><input type="checkbox" required>I'm Human</div>
+        <div class="submit"><a href="{% url 'reset' %}"><button type="submit">Submit</button></a></div>
+        <div><a href="#" class="reset">Resent OTP</a></div>
+    </div>
+    <div class="footer">
+        <p>© 2026 SkillProof | All Rights Reserved</p>
+    </div>
+</body>
+<script>
+$(document).ready(function(){
+    $('.reset').click(function(){
+        let otp = Math.floor(1000 + Math.random() * 9000);
+        alert("Your OTP is: " + otp);
+    });
+});
+</script>
+</html>

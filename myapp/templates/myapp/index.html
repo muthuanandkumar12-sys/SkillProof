@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home page</title>
+</head>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body{
+        margin: 0;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    .navbar{
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 50px;
+        background: #0d6efd;
+        color: white;
+    }
+    .navbar a{
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+    }
+    .sub{
+        text-align: center;
+        padding: 100px 20px;
+        background: linear-gradient(to right, #4280dd, #0066ff);
+        color: white;
+    }
+    .sub h1{
+        font-size: 45px;
+    }
+    .sub button{
+        padding: 10px 20px;
+        border: none;
+        background: white;
+        color: #0d6efd;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+    .sub button:hover{
+        background: #ffc20e;
+        color: white;
+    }
+    .section{
+        padding: 50px;
+        text-align: center;
+    }
+    .cards{
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+    .card{
+        padding: 20px;
+        width: 200px;
+        border: 1px solid #ddd;
+        background: linear-gradient(to left,#a0c0ef,#0066ff);
+        border-radius: 5px;
+    }
+    .footer{
+        background: #222;
+        color: white;
+        text-align: center;
+        padding: 20px;
+
+    }
+    .home{
+        position: relative;
+        left: 700px;
+    }
+    .explore{
+        position: relative;
+        left: 350px;
+    }
+    .section .card{
+        background: linear-gradient(to right,#a0c0ef,#0066ff);
+    }
+</style>
+<body>
+
+    <div class="navbar">
+        <h2>SkillProof</h2>
+        <a href="#" class="home">Home</a>
+        <a href="{% url 'explore' %}" class="explore">Explore</a>
+        <a href="{% url 'login' %}" class="login">Login</a>
+    </div>
+
+    <div class="sub">
+        <h1>Show your skills. Get verified.</h1>
+        <p>Build trust with verified Portfolio</p>
+        <a href="{% url 'login' %}"><button>Get Started</button></a>
+    </div>
+
+    <div class="section">
+        <h2>How It Works</h2>
+        <div class="cards">
+            <div class="card">📤 Upload Work</div>
+            <div class="card">⭐ Get Verified</div>
+            <div class="card">💼 Get Hired</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Top Freelancers</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Anand</h3>
+                <p>UI Designer</p>
+                ⭐⭐⭐⭐⭐
+            </div>
+            <div class="card">
+                <h3>Vishnu</h3>
+                <p>Web Developer</p>
+                ⭐⭐⭐⭐
+            </div>
+            <div class="card">
+                <h3>Sherin</h3>
+                <p>Python Developer</p>
+                ⭐⭐⭐⭐⭐
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 SkillProof | All Rights Reserved</p>
+    </div>
+    
+</body>
+
+</html>
